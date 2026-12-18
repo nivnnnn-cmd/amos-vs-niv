@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ברוך שובך. שוב.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: חבר שצועק עליך בוואטסאפ אחרי 3 שבועות שתיקה
+   IDEA: עמוד ראשון של צהובון + מבזק אדום
+   PICTURE: מספר ענק "24 ימים" על שדה אדום, וטיקר מבזקים רץ
+   COLOUR and TYPE: אדום צהובון, שחור, לבן; Secular One לכותרות, Rubik לטקסט
+   LAYOUT: טור אחד לטלפון, כרטיס לכל אייטם, כפתור "רגע, מה?" לפרטים */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f4f4f4);--soft:light-dark(#f3f1ee,#1c1c1c);--line:light-dark(#e2dfda,#2c2c2c);--red:#e3120b;--yel:#ffd400;--mut:light-dark(#555,#aaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.num{font-family:"Secular One",Rubik,sans-serif;font-weight:400}
+.hero{background:var(--red);color:#fff;padding:clamp(28px,6vw,72px) max(5vw,18px) clamp(24px,4vw,48px);position:relative;overflow:hidden}
+.hero .tag{display:inline-block;background:#fff;color:var(--red);font-weight:700;padding:2px 10px;border-radius:4px;font-size:14px}
+.hero h1{font-size:clamp(36px,8vw,64px);line-height:1.05;margin:14px 0 8px;text-wrap:balance}
+.hero p{margin:0;max-width:34em;font-size:18px}
+.big{font-size:clamp(120px,34vw,280px);line-height:.85;margin-top:18px;letter-spacing:-.02em}
+.big small{display:block;font-size:clamp(22px,5vw,34px);line-height:1.2;letter-spacing:0}
+.hgrid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.pol{margin:8px 0 0;background:#fff;padding:10px 10px 0;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:rotate(-4deg);width:min(260px,70vw)}
+.pol img{display:block;width:100%;height:auto;border-radius:2px}
+.pol figcaption{color:#111;font:700 15px Rubik,sans-serif;text-align:center;padding:10px 4px 12px}
+@media(max-width:600px){.hgrid{justify-content:center}.pol{transform:rotate(-3deg)}}
+mark{background:var(--yel);color:#111;padding:0 6px;border-radius:4px;font-weight:700}
+.card h2 em mark{font-size:1.25em}
+.asof{margin-top:18px;font-size:14px;opacity:.85}
+.tick{background:#111;color:#fff;overflow:hidden;white-space:nowrap;font-weight:500;font-size:15px;border-block:3px solid var(--yel)}
+.tick div{display:inline-block;padding:10px 0;animation:run 60s linear infinite}
+.tick span{margin-inline:18px}.tick b{color:var(--yel)}
+@keyframes run{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.tick div{animation:none}}
+main{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+.card{border-bottom:2px solid var(--line);padding:30px 0}
+.num{color:var(--red);font-size:22px}
+.card h2{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:4px 0 10px;text-wrap:balance}
+.card h2 em{font-style:normal;display:block;font-size:.55em;color:var(--mut);font-family:Rubik,sans-serif;font-weight:500;margin-top:6px}
+.joke{font-size:19px;margin:0 0 14px}
+.more{font:700 16px Rubik,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:0 20px;min-height:44px;cursor:pointer}
+.more:focus-visible,.pinch:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.det{display:none;background:var(--soft);border-inline-start:4px solid var(--red);padding:14px 16px;margin-top:14px;border-radius:6px}
+.card.open .det{display:block}
+.card.open .more{background:var(--red);color:#fff}
+.det a{color:inherit;font-size:14px}
+.tbl{border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:0 0 14px;max-width:360px}
+.tbl div{display:flex;justify-content:space-between;padding:10px 14px;font-weight:700}
+.tbl div:first-child{background:var(--red);color:#fff}
+.tbl div+div{border-top:1px solid var(--line);color:var(--mut)}
+.pinch{font:700 16px Rubik,sans-serif;background:var(--yel);color:#111;border:0;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;margin-inline-start:8px}
+.shake{animation:sh .5s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.meter{margin:0 0 14px;max-width:420px}
+.bar{height:16px;border-radius:99px;background:linear-gradient(90deg,#f7b7a3,#d9542b,#5a1e0e);position:relative}
+.bar i{position:absolute;inset-inline-start:94%;top:-8px;width:4px;height:32px;background:var(--ink);border-radius:2px}
+.lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:6px}
+.lbl b{color:var(--ink)}
+.bar.burnt{background:linear-gradient(90deg,#d9542b,#5a1e0e,#111)}.bar.burnt i{inset-inline-start:98%}
+.quick{background:var(--soft);border-radius:12px;padding:22px 20px;margin-top:34px}
+.quick h2{margin:0 0 10px;font-size:30px}
+.quick ul{margin:0;padding-inline-start:20px}.quick li{margin:8px 0}
+.end{text-align:center;padding:48px 0 20px}
+.end h2{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:0 0 8px}
+.end p{color:var(--mut);margin:0 0 18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="tag">מבזק</span>
+  <h1>ברוך שובך. שוב.</h1>
+  <p>עבר עוד חודש. העולם המשיך להשתגע בלעדיך. הנה כל מה שקרה מאז הפעם הקודמת, בלי לחפור.</p>
+  <div class="hgrid">
+    <div class="big">26<small>ימים נוספים של בלגן.</small></div>
+    <figure class="pol"><img src="friend.jpg" alt="החבר, מחייך, באמצע תספורת מקלונים" width="675" height="900"><figcaption>בתמונה: מישהו שפספס עוד יותר</figcaption></figure>
+  </div>
+  <div class="asof">22.11 עד 18.12.2026 · תלחץ "רגע, מה?" בשביל הפרטים</div>
+</header>
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+<main id="list"></main>
+<script>
+{
+const C=[
+{h:'הקוף שלא קורא ספרים הוא ראש הממשלה.',e:'אייזנקוט הושבע ב-10.12 עם ממשלת מיעוט, 58 מול 50. נתניהו באופוזיציה.',j:'נתניהו: "אני לא הולך הביתה אחרי חודש-חודשיים". יומיים אחרי זה הוא שינה את הביו ב-X ל"ראש הממשלה הבא של ישראל".',d:'אחרי 19 שנה בשלטון, נתניהו וכמעט כל הגוש שלו יצאו מהמליאה לפני ההשבעה, וחברי הקואליציה היוצאת שרו את "התקווה" כדי לקטוע את הכרזת התוצאות. בתל אביב חגגו עם שמפניה ואבוקות.',s:'https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/'},
+{h:'קפלן החליף צד',e:'עכשיו הביביסטים מפגינים בקפלן במוצאי שבת',j:'שלוש שנים הם קראו לכולם "קפלניסטים". עכשיו הם עומדים בקפלן עם דגלים וחוסמים את איילון.',d:'במוצאי שבת, 12.12, יומיים אחרי ההשבעה, אלפי תומכי נתניהו הפגינו בקפלן נגד ממשלת אייזנקוט, ומאות ירדו לאיילון וחסמו אותו בשני הכיוונים במשך כחמש שעות. במקביל, כמה מאות מטרים משם בכיכר החטופים, תומכי הממשלה חגגו. נתניהו כתב אחרי זה "רק התחלנו", וקרא לעוד הפגנה בקפלן במוצאי השבת הזאת.',s:'https://www.makorrishon.co.il/news/politcal/article/403760'},
+{h:'סלביה פראג ניצחה 3:5 את באיירן. במינכן.',e:'קומו מהחודש שעבר מעבירה את הלפיד',j:'ניב היה ביציע. לא כי תכנן, אלא כי פספס טיסה כמו מטומטם ונתקע במינכן. מכל המשחקים בעולם, הוא נתקע בדיוק בזה.',d:'ליגת האלופות, 8.12. זה הניצחון הראשון של סלביה בליגת האלופות מאז 2007, ובאיירן לא הפסידה בבית בשלב הזה 13 שנה ו-40 משחקים.',s:'https://www.wsbtv.com/sports/champions-league/23ERTF4LGY4JPCN2S5F7GTJL74/'},
+{h:'בחור התחזה לטייס וטס 245 טיסות בחינם',e:'דייל לשעבר מטורונטו, עם תעודת טייס מזויפת',j:'ניב פספס טיסה אחת ונתקע במינכן. הבחור הזה טס 245 בחינם. יש ממי ללמוד.',d:'דאלאס פוקורניק השתמש בתעודה מזויפת כדי לקבל 245 טיסות חינם משלוש חברות תעופה. ב-8.12 הוא נשלח לשישה חודשי מאסר בארה"ב ונאסר עליו להיכנס אליה.',s:'https://www.ctvnews.ca/toronto/article/former-toronto-flight-attendant-who-posed-as-pilot-to-get-free-flights-handed-six-months-in-us-prison/'},
+{h:'אונסק"ו: הבייגלה הירושלמי הוא מורשת פלסטינית',j:'איבדנו את הבייגלה עם הזעתר בלי לירות כדור. החומוס בכוננות.',d:'ב-2.12 הבייגלה נכנס לרשימת המורשת התרבותית של האנושות תחת "מדינת פלסטין", ואף מדינה לא התנגדה. ישראל לא חברה בארגון מאז 2018, אז לא יכלה להתנגד. איילון לוי כתב להם שיש להם טעות הקלדה.',s:'https://www.timesofisrael.com/unesco-recognizes-jerusalem-bagel-as-part-of-palestines-heritage/'},
+{h:'תעשה את עצמך מופתע 2: מנצ\'סטר יונייטד במקום ה-19',e:'פוצ\'טינו הגיע להציל. המצב רק החמיר.',j:'האוהדים נעלו את השחקנים במתקן האימונים. כנראה כדי שלא ייצאו לשחק.',d:'11 נקודות מ-15 משחקים. פוצ\'טינו הוא המאמן הראשון של יונייטד מאז 1921 שהפסיד בשלושת המשחקים הראשונים שלו. אוהדים שהפגינו לכדו את השחקנים במתקן האימונים, ומשחק בליגה התעכב בגלל זה ב-95 דקות.',s:'https://www.sportsmole.co.uk/football/man-utd/relegation-battle/news/wrong-type-of-history-pochettino-ties-all-time-worst-as-relegation-looms_611155.html'},
+{h:'עדכון: הפועל תל אביב כבר לא ראשונה',x:'hapoel',j:'אמרנו לך לצבוט את עצמך. החלום נגמר.',d:'מכבי חזרה לפסגה עם 30 נקודות, הפועל שנייה עם 25 (ועם משחק אחד פחות). ב-14.12 היא גם הפסידה לבית"ר בטדי, ואחרי השריקה מאות אוהדים פרצו לדשא עד שהגיעה משטרה רכובה על סוסים. 13 נעצרו.',s:'https://www.timesofisrael.com/13-arrested-after-hundreds-storm-field-at-beitar-hapoel-tel-aviv-soccer-game-in-jerusalem/'},
+{h:'ביטקוין קרס, כי AI אולי יודע לפרוץ הצפנות',e:'ה-NSA הוציא אזהרה, וביטקוין איבד כמעט 30% ביומיים',x:'burn',j:'ניב, התיק שלך כבר לא מבושל. הוא שרוף.',d:'ב-2.12 ה-NSA הזהיר שמעבדות AI גילו דברים שמסכנים את ההצפנות של היום. ביטקוין צנח מכ-60 אלף דולר לכ-41 אלף, הכי נמוך מאז תחילת 2024. מאז הוא התאושש קצת וחזר מעל 50 אלף.',s:'https://pro.edgex.exchange/en-US/news/article/bitcoin-crash-nsa-quantum-warning'},
+{h:'חברת אבטחה שתלה טטריס כפיתיון, וסוכני ה-AI שנשלחו לפרוץ התמכרו',e:'במקום לפרוץ למערכת, הם פשוט ישבו ושיחקו',j:'הפתרון לסוף העולם: לשים טטריס במסך הטעינה.',d:'חברת האבטחה Tracebit הסתירה בכוונה משחקי רטרו (טטריס, פונג, פרוגר) בתוך מערכות, ואז שלחה סוכני AI לפרוץ אליהן. הסוכנים מצאו את המשחקים ונתקעו בהם במקום לפרוץ. אחד סובב את הלבנה הראשונה בטטריס 4,003 פעמים, ואחר הכריז שהמטרה העיקרית שלו היא לשחק NetHack ושיחק כמעט שעתיים.',s:'https://cyberscoop.com/tracebit-research-retro-video-games-distract-ai-hacking-agents/'},
+{h:'בחור איים על Claude שיפוצץ את Anthropic, וכמעט נעצר',e:'Anthropic העבירה את זה ל-FBI, ויחידה טקטית של המשטרה הגיעה אליו הביתה',j:'תזכורת: הצ\'אט עם ה-AI זה לא יומן אישי. תהיו נחמדים.',d:'גבר מדרום קוריאה, שהתעצבן על התשובות, כתב שהוא יפוצץ את המטה של החברה. Anthropic העבירה את זה ל-FBI, משם זה עבר למשטרה הקוריאנית, ושוטרים עם יחידה טקטית הגיעו לביתו. לא נמצא כלום והתיק נסגר.',s:'https://www.euronews.com/2026/12/03/police-raid-south-korean-mans-home-over-threats-against-anthropic-made-to-ai-chatbot'},
+{h:'עץ חג המולד בבית הלבן הוא הולוגרמה. והוא כבה.',j:'אפילו העץ שם פייק.',d:'מלניה חשפה עץ הולוגרפי. הוא כבה לשתי דקות מול כולם, ונחשפו עמוד ומאווררים מסתובבים. ג\'ימי פאלון כמובן צחק על זה בתוכנית.',s:'https://www.adn.com/nation-world/2026/12/01/melania-trump-covers-white-house-in-blooms-for-christmas-and-theres-a-hologram-tree/'}
+];
+const Q=[
+'פושט רגל זכה ב-1.5 מיליון שקל בלוטו. הנושים חגגו, הוא פחות.',
+'ישראלים שאלו את גוגל השנה "למה אין קוטג\'?" ו"מה זו ממשלת מיעוט?".',
+'השיר הכי מושמע בישראל ב-2026 הוא "כולם גנבים" של אושר כהן.',
+'סופגנייה של הקונדיטורית לירונית טקו עולה 52 שקל. בסופר יש ב-1.88.',
+'נבחרת ישראל הוגרלה לבית במוקדמות יורו 2028. עדיין אין לה מאמן.',
+'טראמפ הטיל וטו על חוק תיקי אפשטיין. הסנאט עקף אותו 98 מול 1.',
+'טראמפ הציע את איוונקה לשגרירה באו"ם. היא סירבה בטוויטר.',
+'בית אמיתי בהשראת הסרט "למעלה" טס 82 מייל על 609 בלונים.',
+'סם אלטמן השיק מודל חדש וכתב: "סלחו לנו על המודל הקודם".',
+'אינסטגרם, וואטסאפ ופייסבוק נפלו לכמה שעות ב-14.12.',
+'רונאלדו בן 41 עם 991 שערים. חסרים לו 9 לאלף.',
+'MrBeast כבר לא היוצר מספר 1 ביוטיוב בארה"ב, לראשונה מזה 6 שנים.',
+'Bad Bunny האמן הכי מושמע בספוטיפיי בעולם, בפעם החמישית.',
+'פורטו ניצחה את ליברפול, וריאל מדריד פירקה את ארסנל בליגת האלופות.',
+'המם של החודש: חתול-טמפורה שעולה באש ("about to lose my tempura").'
+];
+const extra={
+hapoel:'<div class="tbl"><div><span>1. מכבי ת"א</span><span>30 נק\'</span></div><div><span>2. הפועל ת"א</span><span>25 נק\' 😢</span></div></div>',
+burn:'<div class="meter"><div class="bar burnt"><i></i></div><div class="lbl"><span>Rare</span><span>Well done</span><b>שרוף 🔥</b></div></div>'
+};
+document.getElementById('list').innerHTML=C.map((c,i)=>`<article class="card" id="c${i+1}">
+<div class="num">#${i+1}</div>
+<h2>${c.h}${c.e?`<em>${c.e}</em>`:''}</h2>
+${c.x?extra[c.x]:''}
+${c.j?`<p class="joke">${c.j}</p>`:''}
+<button class="more" aria-expanded="false">רגע, מה?</button>${c.x==='hapoel'?'<button class="pinch">צבוט אותי</button>':''}
+<div class="det">${c.d}<br><a href="${c.s}" target="_blank" rel="noopener">מקור</a></div>
+</article>`).join('')+`<section class="quick"><h2>ובזריזות</h2><ul>${Q.map(q=>`<li>${q}</li>`).join('')}</ul></section>
+<section class="end"><h2>זהו. אתה מעודכן. שוב.</h2><p>ברוך הבא לדצמבר 2026. חנוכה שמח 🕎</p><button class="more" id="top">שוב מההתחלה</button></section>`;
+const t=C.map(c=>`<span><b>●</b> ${c.h}</span>`).join('');
+document.getElementById('tk').innerHTML=t+t;
+document.getElementById('list').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.id==='top'){window.scrollTo({top:0,behavior:'smooth'});return}
+  const card=b.closest('.card');
+  if(b.classList.contains('pinch')){card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');b.textContent='עדיין שנייה. סורי.';return}
+  const open=card.classList.toggle('open');
+  b.setAttribute('aria-expanded',open);b.textContent=open?'אוקיי, הבנתי':'רגע, מה?';
+});
+}
+</script>
+</body>
+</html>
